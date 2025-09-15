@@ -6,11 +6,8 @@ import android.widget.Toast
 import com.example.pam_tugas2.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
-
-    // View Binding
     private lateinit var binding: ActivityMainBinding
 
-    // Variabel untuk menyimpan angka dan operasi
     private var currentNumber = ""
     private var firstNumber = 0.0
     private var operator = ""
@@ -19,14 +16,14 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Inisialisasi View Binding
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Set tampilan awal
+
         updateDisplay("0")
 
-        // Setup semua button
+
         setupNumberButtons()
         setupOperatorButtons()
         setupSpecialButtons()
@@ -71,7 +68,7 @@ class MainActivity : AppCompatActivity() {
     private fun onOperatorClick(op: String) {
         if (currentNumber.isNotEmpty()) {
             if (operator.isNotEmpty() && !isNewOperation) {
-                // Jika sudah ada operasi sebelumnya, hitung dulu
+
                 calculateResult()
             } else {
                 firstNumber = currentNumber.toDouble()
@@ -80,11 +77,11 @@ class MainActivity : AppCompatActivity() {
             operator = op
             isNewOperation = true
 
-            // Format display tanpa trailing zero
+
             val displayNumber = if (firstNumber == firstNumber.toInt().toDouble()) {
-                firstNumber.toInt().toString()  // 7
+                firstNumber.toInt().toString()
             } else {
-                firstNumber.toString()  // 7.5
+                firstNumber.toString()
             }
 
             updateDisplay("$displayNumber $operator")
@@ -107,17 +104,17 @@ class MainActivity : AppCompatActivity() {
 
     private fun onDotClick() {
         if (isNewOperation) {
-            // Jika operasi baru, mulai dengan "0."
+
             currentNumber = "0."
             isNewOperation = false
         } else {
-            // Jika sudah ada angka, tambahkan titik jika belum ada
+
             if (currentNumber.isEmpty()) {
                 currentNumber = "0."
             } else if (!currentNumber.contains(".")) {
                 currentNumber += "."
             }
-            // Jika sudah ada titik, tidak melakukan apa-apa
+
         }
         updateDisplay(currentNumber)
     }
@@ -141,16 +138,15 @@ class MainActivity : AppCompatActivity() {
             else -> 0.0
         }
 
-        // Format hasil tanpa trailing zero
+
         val displayResult = if (result == result.toInt().toDouble()) {
-            result.toInt().toString()  // 10
+            result.toInt().toString()
         } else {
-            result.toString()  // 7.5
+            result.toString()
         }
 
         updateDisplay(displayResult)
 
-        // Reset untuk operasi baru
         firstNumber = result
         currentNumber = displayResult
         operator = ""
